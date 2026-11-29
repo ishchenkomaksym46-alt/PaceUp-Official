@@ -7,9 +7,9 @@ globalThis.__BUILD_MANIFEST = {
     "static/chunks/0cz1d0mv5g_q7.js"
   ],
   "lowPriorityFiles": [
-    "static/dwJ06QDaWl2uIVSiWSE37/_buildManifest.js",
-    "static/dwJ06QDaWl2uIVSiWSE37/_ssgManifest.js",
-    "static/dwJ06QDaWl2uIVSiWSE37/_clientMiddlewareManifest.js"
+    "static/BEj6vuIeszPpS4BC2p0EP/_buildManifest.js",
+    "static/BEj6vuIeszPpS4BC2p0EP/_ssgManifest.js",
+    "static/BEj6vuIeszPpS4BC2p0EP/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [
     "static/chunks/310vm2bl3xxpt.js",
@@ -108,6 +108,28 @@ globalThis.__BUILD_MANIFEST = {
         94553
       ]
     },
+    "/(public)/home/settings/page": {
+      "otherChunks": [
+        "static/chunks/310vm2bl3xxpt.js",
+        "static/chunks/3z8yk-yyn_4m-.js",
+        "static/chunks/01t2i9pe5vz2-.js",
+        "static/chunks/1wg4rdrutax1u.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/(public)/home/subscription/page": {
+      "otherChunks": [
+        "static/chunks/310vm2bl3xxpt.js",
+        "static/chunks/3z8yk-yyn_4m-.js",
+        "static/chunks/01t2i9pe5vz2-.js",
+        "static/chunks/1wg4rdrutax1u.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
     "/(public)/home/workouts/page": {
       "otherChunks": [
         "static/chunks/310vm2bl3xxpt.js",
@@ -131,6 +153,28 @@ globalThis.__BUILD_MANIFEST = {
       ]
     },
     "/(public)/set-up/page": {
+      "otherChunks": [
+        "static/chunks/310vm2bl3xxpt.js",
+        "static/chunks/3z8yk-yyn_4m-.js",
+        "static/chunks/01t2i9pe5vz2-.js",
+        "static/chunks/1wg4rdrutax1u.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/features/page": {
+      "otherChunks": [
+        "static/chunks/310vm2bl3xxpt.js",
+        "static/chunks/3z8yk-yyn_4m-.js",
+        "static/chunks/01t2i9pe5vz2-.js",
+        "static/chunks/1wg4rdrutax1u.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/how-it-works/page": {
       "otherChunks": [
         "static/chunks/310vm2bl3xxpt.js",
         "static/chunks/3z8yk-yyn_4m-.js",

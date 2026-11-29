@@ -60,6 +60,12 @@
       "namedRegex": "^/favicon\\.ico(?:/)?$"
     },
     {
+      "page": "/features",
+      "regex": "^/features(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/features(?:/)?$"
+    },
+    {
       "page": "/home",
       "regex": "^/home(?:/)?$",
       "routeKeys": {},
@@ -78,10 +84,28 @@
       "namedRegex": "^/home/races(?:/)?$"
     },
     {
+      "page": "/home/settings",
+      "regex": "^/home/settings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/home/settings(?:/)?$"
+    },
+    {
+      "page": "/home/subscription",
+      "regex": "^/home/subscription(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/home/subscription(?:/)?$"
+    },
+    {
       "page": "/home/workouts",
       "regex": "^/home/workouts(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/home/workouts(?:/)?$"
+    },
+    {
+      "page": "/how-it-works",
+      "regex": "^/how\\-it\\-works(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/how\\-it\\-works(?:/)?$"
     },
     {
       "page": "/notifications",

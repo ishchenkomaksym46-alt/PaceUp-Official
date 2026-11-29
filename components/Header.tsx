@@ -2,12 +2,13 @@
 
 import {useEffect, useState} from "react";
 import {useRouter} from "next/navigation";
+import Link from "next/link";
 import {api} from "@/lib/api";
 import { IoIosNotifications } from "react-icons/io";
 
 function Logo() {
     return (
-        <a className="brand" href="/" aria-label="PaceUp — home">
+        <Link className="brand" href="/" aria-label="PaceUp — home">
       <span className="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" fill="none">
           <path d="M7 21.5 13.1 8l2.2 7.1 5.2-4.2L17 24l-2.2-7.1L7 21.5Z" fill="currentColor" />
@@ -15,7 +16,7 @@ function Logo() {
         </svg>
       </span>
             <span>Pace<span className="brand-accent">Up</span></span>
-        </a>
+        </Link>
     );
 }
 
@@ -106,7 +107,8 @@ export default function Header() {
             <div className="container nav-content">
                 <Logo />
                 <nav className="main-nav" aria-label="Main navigation">
-                    <a href="#possibilities">Features</a><a href="#how-it-works">How it works</a>
+                    <Link href="/features">Features</Link>
+                    <Link href="/how-it-works">How it works</Link>
                 </nav>
 
                 {isLoggedIn ? (<div>
