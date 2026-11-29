@@ -8,6 +8,7 @@ const navigation = [
     { label: "Workouts", href: "/home/workouts" },
     { label: "Competitions", href: "/home/races" },
     { label: "Monitoring (Premium)", href: "/home/monitoring" },
+    { label: "Subscriptions", href: "/home/subscription" },
     { label: "Settings", href: "/home/settings" },
 ];
 

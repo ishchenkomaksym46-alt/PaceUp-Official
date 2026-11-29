@@ -2,6 +2,8 @@
 
 import {useEffect, useMemo, useState} from "react";
 import {api} from "@/lib/api";
+import AxiosXHR = Axios.AxiosXHR;
+import {useRouter} from "next/navigation";
 
 type ApiResult = {
     id: string;
@@ -88,8 +90,9 @@ export default function MonitoringPage() {
     const [results, setResults] = useState<Result[]>([]);
     const [selectedDistance, setSelectedDistance] = useState("");
     const [selectedResultId, setSelectedResultId] = useState<string | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string>("");
+    const router = useRouter();
 
     useEffect(() => {
         let isMounted = true;
@@ -151,6 +154,25 @@ export default function MonitoringPage() {
             }
         };
 
+        const getSubscriptionPlan = async () => {
+            try {
+                const response: AxiosXHR<any> = await api.get('/subscriptions/get', { withCredentials: true });
+
+                if(!response || response.status !== 200) {
+                    return router.push('/home')
+                } else {
+                    if(response.data.premium === true) {
+                        return console.log('Access granted!');
+                    } else {
+                        return router.push('/home');
+                    }
+                }
+            } catch (e) {
+                setError(`Error occurred while trying to get subscription plan: ${e instanceof Error ? e.message : 'Unknown error'}`);
+            }
+        }
+
+        getSubscriptionPlan()
         getResults();
         return () => {
             isMounted = false;
