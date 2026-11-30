@@ -4,6 +4,7 @@ import { useState } from "react";
 import {api} from "@/lib/api";
 import AxiosXHR = Axios.AxiosXHR;
 import {useRouter} from "next/navigation";
+import {LuArrowUpRight, LuKeyRound, LuLockKeyhole, LuShieldCheck, LuUserRound, LuTriangleAlert} from "react-icons/lu";
 
 export default function SettingsPage() {
     const [error, setError] = useState<string>('');
@@ -96,46 +97,70 @@ export default function SettingsPage() {
     }
 
     return (
-        <div>
-            <h1>Settings</h1>
+        <section className="settings-page">
+            <header className="settings-heading">
+                <p className="home-dashboard-eyebrow">YOUR ACCOUNT</p>
+                <h1 className="dashboard-section-title">Settings</h1>
+                <p className="dashboard-route-description">Manage your profile details and account security.</p>
+            </header>
 
-            <div className="settings">
-                <div className="change-username">
-                    <p>Change Username</p>
+            <div className="settings-grid">
+                <section className="settings-card change-username">
+                    <div className="settings-card-heading">
+                        <span className="settings-card-icon"><LuUserRound aria-hidden="true" /></span>
+                        <span className="settings-card-kicker">PROFILE DETAILS</span>
+                    </div>
+                    <h2>Make it personal.</h2>
+                    <p className="settings-card-description">Choose the name you want to see across your PaceUp space.</p>
                     <input type="text"
-                           placeholder="New Username: "
+                           aria-label="New username"
+                           placeholder="New username"
                            onChange={(e) => setNewUsername(e.target.value)} />
-                    <button onClick={onUsernameChange}
-                            disabled={changing}>{changing ? <p>Changing...</p> : <p>Change</p>}</button>
-                </div>
+                    <button className="button button-primary settings-action" onClick={onUsernameChange}
+                            disabled={changing}>{changing ? 'Changing...' : 'Update username'} <LuArrowUpRight aria-hidden="true" /></button>
+                </section>
 
-                <div className="change-password">
-                    <p>Old Password</p>
+                <section className="settings-card change-password">
+                    <div className="settings-card-heading">
+                        <span className="settings-card-icon settings-security-icon"><LuLockKeyhole aria-hidden="true" /></span>
+                        <span className="settings-card-kicker">ACCOUNT SECURITY</span>
+                    </div>
+                    <h2>Keep your account secure.</h2>
+                    <p className="settings-card-description">Use your current password to set a new one.</p>
                     <input type="password"
-                           placeholder="Old Password: "
+                           aria-label="Old password"
+                           placeholder="Old password"
                            onChange={(e) => setOldPassword(e.target.value)} />
 
-                    <p>Change Password</p>
                     <input type="password"
-                           placeholder="New Password: "
+                           aria-label="New password"
+                           placeholder="New password"
                            onChange={(e) => setNewPassword(e.target.value)}
                            minLength={8} />
 
-                    <p>Confirm Password</p>
                     <input type="password"
-                           placeholder="Confirm Password: "
+                           aria-label="Confirm password"
+                           placeholder="Confirm new password"
                            onChange={(e) => setConfirmPassword(e.target.value)} />
 
-                    <button onClick={onPasswordChange}
-                            disabled={changingPassword}>{changingPassword ? <p>Changing...</p> : <p>Change</p>}</button>
-                </div>
+                    <button className="button button-primary settings-action" onClick={onPasswordChange}
+                            disabled={changingPassword}>{changingPassword ? 'Changing...' : 'Update password'} <LuArrowUpRight aria-hidden="true" /></button>
+                </section>
 
-                <button
-                    className="bg-red-600 nav-cta cursor-pointer"
-                    disabled={loading}
-                    onClick={handleDelete}>{loading ? <p>Deleting...</p> : <p>DELETE ACCOUNT</p>}</button>
-                {error && <p>{error}</p>}
+                <section className="settings-danger-zone">
+                    <span className="settings-danger-icon"><LuTriangleAlert aria-hidden="true" /></span>
+                    <div>
+                        <strong>Danger zone</strong>
+                        <p>Deleting your account permanently removes your PaceUp profile.</p>
+                    </div>
+                    <button
+                        className="danger-action"
+                        disabled={loading}
+                        onClick={handleDelete}>{loading ? 'Deleting...' : 'Delete account'}</button>
+                </section>
+                <div className="settings-privacy-note"><LuShieldCheck aria-hidden="true" /><span>Your account details are protected and only used to support your training.</span><LuKeyRound aria-hidden="true" /></div>
+                {error && <p className="route-error settings-error" role="alert">{error}</p>}
             </div>
-        </div>
+        </section>
     )
 }

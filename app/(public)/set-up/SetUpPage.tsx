@@ -100,41 +100,60 @@ export default function SetUpPage() {
     }
 
     return (
-        <div>
-            <h1 className={"text-4xl font-bold"}>Let's Set Up Your Account!</h1>
-
-            <hr />
-
-            <div className="grid grid-cols-1 gap-4">
-                <p>What days do you have trainings?</p>
-
-                <div className={"trainings-checks"}>
-                    <h1>Monday</h1>
-                    <input type={"checkbox"} onClick={() => trainings.Monday = !trainings.Monday}/>
-
-                    <h1>Tuesday</h1>
-                    <input type={"checkbox"} onClick={() => trainings.Tuesday = !trainings.Tuesday}/>
-
-                    <h1>Wednesday</h1>
-                    <input type={"checkbox"} onClick={() => trainings.Wednesday = !trainings.Wednesday}/>
-
-                    <h1>Thursday</h1>
-                    <input type={"checkbox"} onClick={() => trainings.Thursday = !trainings.Thursday}/>
-
-                    <h1>Friday</h1>
-                    <input type={"checkbox"} onClick={() => trainings.Friday = !trainings.Friday}/>
-
-                    <h1>Saturday</h1>
-                    <input type={"checkbox"} onClick={() => trainings.Saturday = !trainings.Saturday}/>
-
-                    <h1>Sunday</h1>
-                    <input type={"checkbox"} onClick={() => trainings.Sunday = !trainings.Sunday}/>
-
-                    <button onClick={handleSubmitTraining}>Submit</button>
+        <main className="setup-page">
+            <section className="setup-intro">
+                <p className="auth-eyebrow">YOUR WEEK, YOUR WAY</p>
+                <h2>Make room<br />for <span>what moves you.</span></h2>
+                <p>Choose your usual training days and start building a routine around real life.</p>
+                <div className="setup-week-preview" aria-hidden="true">
+                    <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                    <i /><i className="is-active" /><i /><i className="is-active" /><i /><i className="is-active" /><i />
                 </div>
-            </div>
-            {error && <p>{error}</p>}
-            {loading && <p>Loading...</p>}
-        </div>
+                <div className="setup-preview-caption"><span /> A little consistency goes a long way</div>
+            </section>
+            <section className="setup-card">
+                <div className="auth-card-topline"><span>01 <i /> WEEKLY ROUTINE</span><span>ABOUT 1 MIN</span></div>
+                <p className="auth-eyebrow">BUILD YOUR BASE</p>
+                <h1>When do you<br />usually train?</h1>
+                <p className="setup-description">Select the days that work for you. Your routine can change whenever you do.</p>
+
+                <div className="trainings-checks">
+                    <label className="setup-day">
+                        <span>Monday</span>
+                        <input type="checkbox" onClick={() => trainings.Monday = !trainings.Monday}/>
+                    </label>
+                    <label className="setup-day">
+                        <span>Tuesday</span>
+                        <input type="checkbox" onClick={() => trainings.Tuesday = !trainings.Tuesday}/>
+                    </label>
+                    <label className="setup-day">
+                        <span>Wednesday</span>
+                        <input type="checkbox" onClick={() => trainings.Wednesday = !trainings.Wednesday}/>
+                    </label>
+                    <label className="setup-day">
+                        <span>Thursday</span>
+                        <input type="checkbox" onClick={() => trainings.Thursday = !trainings.Thursday}/>
+                    </label>
+                    <label className="setup-day">
+                        <span>Friday</span>
+                        <input type="checkbox" onClick={() => trainings.Friday = !trainings.Friday}/>
+                    </label>
+                    <label className="setup-day">
+                        <span>Saturday</span>
+                        <input type="checkbox" onClick={() => trainings.Saturday = !trainings.Saturday}/>
+                    </label>
+                    <label className="setup-day">
+                        <span>Sunday</span>
+                        <input type="checkbox" onClick={() => trainings.Sunday = !trainings.Sunday}/>
+                    </label>
+                    <button className="setup-submit button button-primary" onClick={handleSubmitTraining}>
+                        {loading ? 'Saving your schedule...' : 'Save my routine'} <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+                {error && <p className="route-error" role="alert">{error}</p>}
+                {loading && <p className="route-loading" role="status">Loading...</p>}
+                <p className="auth-card-footnote"><span /> THERE'S NO PERFECT WEEK—JUST YOUR WEEK</p>
+            </section>
+        </main>
     )
 }

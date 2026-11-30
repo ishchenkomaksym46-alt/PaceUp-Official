@@ -56,27 +56,50 @@ export default function SigninPage() {
     }
 
     return (
-        <div>
-            <h1>Sign In</h1>
+        <main className="auth-page auth-page-signin">
+            <section className="auth-showcase">
+                <span className="auth-showcase-mark" aria-hidden="true">P</span>
+                <p className="auth-eyebrow">PACEUP · YOUR TRAINING SPACE</p>
+                <h2>Every mile<br />has a <span>meaning.</span></h2>
+                <p className="auth-showcase-copy">Your training, race goals, and progress—ready when you are.</p>
+                <div className="auth-showcase-card">
+                    <span className="auth-showcase-card-icon" aria-hidden="true">↗</span>
+                    <div><small>YOUR NEXT PERSONAL BEST</small><strong>Starts with showing up.</strong></div>
+                    <span className="auth-showcase-arrow" aria-hidden="true">↗</span>
+                    <div className="auth-showcase-chart" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></div>
+                </div>
+                <div className="auth-showcase-points"><span>TRAIN WITH INTENTION</span><i /><span>MOVE AT YOUR PACE</span></div>
+            </section>
 
-            <form onSubmit={handleSubmit}>
-                {count === 1 && (
-                    <>
-                        <p>Please Enter Your Email: </p>
-                        <input type={"text"} placeholder={"Your Email"} onChange={(e) => setEmail(e.target.value)} required/>
-                        <button type={"button"} onClick={() => nextStep(email)}>Next</button>
-                    </>
-                )}
-                {count === 2 && (
-                    <>
-                        <p>Please Enter Your Password: </p>
-                        <input type={"password"} placeholder={"Your Password"} onChange={(e) => setPassword(e.target.value)} required/>
-                        <button disabled={loading}>{loading ? 'Signing in...' : 'Sign in'}</button>
-                    </>
-                )}
-                {error && <p>{error}</p>}
+            <section className="auth-card">
+                <div className="auth-card-topline"><span className="auth-card-step">01 <i /> 02</span><span>MEMBER ACCESS</span></div>
+                <p className="auth-eyebrow">WELCOME BACK</p>
+                <h1>Good to see<br />you again.</h1>
+                <p className="auth-description">Sign in to pick up where your training journey left off.</p>
 
-            </form>
-        </div>
+                <form className="auth-form" onSubmit={handleSubmit}>
+                    {count === 1 && (
+                        <>
+                            <label className="auth-field">
+                                <span>Email address</span>
+                                <input type="text" placeholder="Your Email" onChange={(e) => setEmail(e.target.value)} required/>
+                            </label>
+                            <button className="auth-button button button-primary" type="button" onClick={() => nextStep(email)}>Continue <span aria-hidden="true">→</span></button>
+                        </>
+                    )}
+                    {count === 2 && (
+                        <>
+                            <label className="auth-field">
+                                <span>Password</span>
+                                <input type="password" placeholder="Your Password" onChange={(e) => setPassword(e.target.value)} required/>
+                            </label>
+                            <button className="auth-button button button-primary" disabled={loading}>{loading ? 'Signing in...' : 'Sign in'} <span aria-hidden="true">→</span></button>
+                        </>
+                    )}
+                    {error && <p className="auth-error" role="alert">{error}</p>}
+                </form>
+                <p className="auth-card-footnote"><span /> YOUR PROGRESS IS WAITING FOR YOU</p>
+            </section>
+        </main>
     )
 }

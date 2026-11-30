@@ -6,10 +6,5 @@ export type SignupFormData = {
 };
 
 export type SportOption = {
-    value: 'Swimming' | 'Running';
-};
-
-export type SigninFormData = {
-    email: string;
-    password: string;
+    value: string;
 };

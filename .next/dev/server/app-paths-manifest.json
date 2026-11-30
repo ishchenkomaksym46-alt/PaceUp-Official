@@ -1,7 +1,10 @@
 {
-  "/(public)/auth/signup/page": "app/(public)/auth/signup/page.js",
+  "/(public)/auth/signin/page": "app/(public)/auth/signin/page.js",
+  "/(public)/home/monitoring/page": "app/(public)/home/monitoring/page.js",
   "/(public)/home/page": "app/(public)/home/page.js",
-  "/features/page": "app/features/page.js",
-  "/how-it-works/page": "app/how-it-works/page.js",
+  "/(public)/home/races/page": "app/(public)/home/races/page.js",
+  "/(public)/home/settings/page": "app/(public)/home/settings/page.js",
+  "/(public)/home/subscription/page": "app/(public)/home/subscription/page.js",
+  "/(public)/home/workouts/page": "app/(public)/home/workouts/page.js",
   "/page": "app/page.js"
 }

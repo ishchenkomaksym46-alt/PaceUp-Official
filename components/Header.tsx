@@ -5,16 +5,13 @@ import {useRouter} from "next/navigation";
 import Link from "next/link";
 import {api} from "@/lib/api";
 import { IoIosNotifications } from "react-icons/io";
+import Image from "next/image";
+import PaceUP from "./PaceUP.png";
 
 function Logo() {
     return (
         <Link className="brand" href="/" aria-label="PaceUp — home">
-      <span className="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none">
-          <path d="M7 21.5 13.1 8l2.2 7.1 5.2-4.2L17 24l-2.2-7.1L7 21.5Z" fill="currentColor" />
-          <path d="M5 26.5h22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      </span>
+            <Image src={PaceUP} alt={"PaceUP logo"} width={50} height={50} />
             <span>Pace<span className="brand-accent">Up</span></span>
         </Link>
     );
@@ -107,11 +104,12 @@ export default function Header() {
             <div className="container nav-content">
                 <Logo />
                 <nav className="main-nav" aria-label="Main navigation">
+                    <Link href="/home">Home</Link>
                     <Link href="/features">Features</Link>
                     <Link href="/how-it-works">How it works</Link>
                 </nav>
 
-                {isLoggedIn ? (<div>
+                {isLoggedIn ? (<div className="header-actions">
                     <button className={"nav-cta bg-red-600 cursor-pointer"} onClick={() => logout()}>Logout</button>
                     <button type="button" className="notification-button" aria-label="Notifications" onClick={() => router.push('/notifications')}>
                         <IoIosNotifications size={26} />
